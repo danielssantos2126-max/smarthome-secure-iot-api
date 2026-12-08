@@ -10,8 +10,11 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 import java.util.Map;
 
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://smarthome-secure-iot-ui.vercel.app"
+})
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/alertas")
 public class AlertaController {
 

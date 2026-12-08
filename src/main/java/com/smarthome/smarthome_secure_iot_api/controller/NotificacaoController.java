@@ -10,7 +10,10 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://smarthome-secure-iot-ui.vercel.app"
+})
 @RequestMapping("/notificacoes")
 public class NotificacaoController {
 

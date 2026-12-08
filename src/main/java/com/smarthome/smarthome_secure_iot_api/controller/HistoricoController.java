@@ -8,7 +8,10 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://smarthome-secure-iot-ui.vercel.app"
+})
 @RequestMapping("/historico")
 public class HistoricoController {
 
