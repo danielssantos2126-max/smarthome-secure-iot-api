@@ -6,6 +6,8 @@ import com.smarthome.smarthome_secure_iot_api.entity.Historico;
 import com.smarthome.smarthome_secure_iot_api.repository.HistoricoRepository;
 import com.smarthome.smarthome_secure_iot_api.entity.Notificacao;
 import com.smarthome.smarthome_secure_iot_api.repository.NotificacaoRepository;
+import com.smarthome.smarthome_secure_iot_api.entity.Alerta;
+import com.smarthome.smarthome_secure_iot_api.repository.AlertaRepository;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -29,15 +31,18 @@ public class DispositivoController {
     private final DispositivoRepository dispositivoRepository;
     private final HistoricoRepository historicoRepository;
     private final NotificacaoRepository notificacaoRepository;
+    private final AlertaRepository alertaRepository;
 
     public DispositivoController(
         DispositivoRepository dispositivoRepository,
         HistoricoRepository historicoRepository,
-        NotificacaoRepository notificacaoRepository) {
+        NotificacaoRepository notificacaoRepository,
+        AlertaRepository alertaRepository) {
 
     this.dispositivoRepository = dispositivoRepository;
     this.historicoRepository = historicoRepository;
     this.notificacaoRepository = notificacaoRepository;
+    this.alertaRepository = alertaRepository;
     }
 
     @GetMapping
@@ -93,6 +98,14 @@ public class DispositivoController {
 
 notificacaoRepository.save(notificacao);
 
+Alerta alerta = new Alerta(
+    titulo,
+    descricao,
+    "Dispositivo"
+);
+
+alertaRepository.save(alerta);
+
 return dispositivoAtualizado;
  }
 
@@ -147,6 +160,14 @@ public List<Dispositivo> definirSeguranca(
                                 dispositivo.getNome()
                         )
                 );
+
+                alertaRepository.save(
+        new Alerta(
+                titulo,
+                descricao,
+                "Segurança"
+         )
+           );
             }
 
             atualizados.add(dispositivo);
