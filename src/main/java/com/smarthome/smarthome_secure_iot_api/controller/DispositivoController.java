@@ -65,6 +65,23 @@ public void excluirDispositivo(@PathVariable Long id) {
         ));
 
     dispositivoRepository.delete(dispositivo);
+ }
+
+ @PutMapping("/{id}")
+public Dispositivo atualizarDispositivo(
+        @PathVariable Long id,
+        @RequestBody Dispositivo dados) {
+
+    Dispositivo dispositivo = dispositivoRepository.findById(id)
+        .orElseThrow(() -> new ResponseStatusException(
+            HttpStatus.NOT_FOUND,
+            "Dispositivo não encontrado"
+        ));
+
+    dispositivo.setNome(dados.getNome());
+    dispositivo.setTipo(dados.getTipo());
+
+    return dispositivoRepository.save(dispositivo);
 }
 
     @Transactional
