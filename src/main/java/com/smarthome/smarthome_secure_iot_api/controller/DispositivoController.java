@@ -55,6 +55,18 @@ public class DispositivoController {
         return dispositivoRepository.save(dispositivo);
     }
 
+    @DeleteMapping("/{id}")
+public void excluirDispositivo(@PathVariable Long id) {
+
+    Dispositivo dispositivo = dispositivoRepository.findById(id)
+        .orElseThrow(() -> new ResponseStatusException(
+            HttpStatus.NOT_FOUND,
+            "Dispositivo não encontrado"
+        ));
+
+    dispositivoRepository.delete(dispositivo);
+}
+
     @Transactional
     @PutMapping("/{id}/toggle")
     public Dispositivo alternarDispositivo(@PathVariable Long id) {
