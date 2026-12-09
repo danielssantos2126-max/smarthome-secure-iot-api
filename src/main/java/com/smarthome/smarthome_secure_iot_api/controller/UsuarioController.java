@@ -12,7 +12,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/usuarios")
 @CrossOrigin (origins = {"http://localhost:5173",
-    "http://smarthome-secure-iot-ui.vercel.app"
+    "https://smarthome-secure-iot-ui.vercel.app"
 })
    
 public class UsuarioController {
